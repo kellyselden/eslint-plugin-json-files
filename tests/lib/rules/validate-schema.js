@@ -2,7 +2,8 @@ import { RuleTester } from 'eslint';
 import rule from '../../../lib/rules/validate-schema.js';
 import preprocess from '../../helpers/preprocess.js';
 import stripAnsi from 'strip-ansi';
-import supportsColor from 'supports-color';
+// eslint-disable-next-line n/no-unsupported-features/node-builtins
+import { styleText } from 'node:util';
 
 function schema(json) {
   return JSON.stringify({
@@ -12,7 +13,10 @@ function schema(json) {
 }
 
 function color(s) {
-  return supportsColor.stdout ? s : stripAnsi(s);
+  // `better-ajv-errors` colors all of its output with `util.styleText`, so
+  // ask that same function whether colors are enabled (its own check is
+  // `styleText('red', '-') !== '-'`).
+  return styleText('red', 'x') === 'x' ? stripAnsi(s) : s;
 }
 
 new RuleTester().run('validate-schema', rule, preprocess({
@@ -39,9 +43,9 @@ new RuleTester().run('validate-schema', rule, preprocess({
         }),
       }],
       errors: [{
-        message: process.env.CI ?
-          'NOT must NOT be valid\n\n\x1B[0m\x1B[31m\x1B[1m>\x1B[22m\x1B[39m\x1B[90m 1 |\x1B[39m {\x1B[32m"foo"\x1B[39m\x1B[33m:\x1B[39m\x1B[32m"bar"\x1B[39m}\n \x1B[90m   |\x1B[39m \x1B[31m\x1B[1m^\x1B[22m\x1B[39m\x1B[31m\x1B[1m^\x1B[22m\x1B[39m\x1B[31m\x1B[1m^\x1B[22m\x1B[39m\x1B[31m\x1B[1m^\x1B[22m\x1B[39m\x1B[31m\x1B[1m^\x1B[22m\x1B[39m\x1B[31m\x1B[1m^\x1B[22m\x1B[39m\x1B[31m\x1B[1m^\x1B[22m\x1B[39m\x1B[31m\x1B[1m^\x1B[22m\x1B[39m\x1B[31m\x1B[1m^\x1B[22m\x1B[39m\x1B[31m\x1B[1m^\x1B[22m\x1B[39m\x1B[31m\x1B[1m^\x1B[22m\x1B[39m\x1B[31m\x1B[1m^\x1B[22m\x1B[39m\x1B[31m\x1B[1m^\x1B[22m\x1B[39m \x1B[31m\x1B[1m👈🏽  not must NOT be valid\x1B[22m\x1B[39m\x1B[0m' :
-          color('\x1b[31m\x1b[1mNOT\x1b[22m must NOT be valid\x1b[39m\n\n\x1b[0m\x1b[31m\x1b[1m>\x1b[22m\x1b[39m\x1b[90m 1 |\x1b[39m {\x1b[32m"foo"\x1b[39m\x1b[33m:\x1b[39m\x1b[32m"bar"\x1b[39m}\n \x1b[90m   |\x1b[39m \x1b[31m\x1b[1m^\x1b[22m\x1b[39m\x1b[31m\x1b[1m^\x1b[22m\x1b[39m\x1b[31m\x1b[1m^\x1b[22m\x1b[39m\x1b[31m\x1b[1m^\x1b[22m\x1b[39m\x1b[31m\x1b[1m^\x1b[22m\x1b[39m\x1b[31m\x1b[1m^\x1b[22m\x1b[39m\x1b[31m\x1b[1m^\x1b[22m\x1b[39m\x1b[31m\x1b[1m^\x1b[22m\x1b[39m\x1b[31m\x1b[1m^\x1b[22m\x1b[39m\x1b[31m\x1b[1m^\x1b[22m\x1b[39m\x1b[31m\x1b[1m^\x1b[22m\x1b[39m\x1b[31m\x1b[1m^\x1b[22m\x1b[39m\x1b[31m\x1b[1m^\x1b[22m\x1b[39m \x1b[31m\x1b[1m👈🏽  \x1b[95mnot\x1b[31m must NOT be valid\x1b[22m\x1b[39m\x1b[0m'),
+        message: color(
+          '\x1b[31m\x1b[1mNOT\x1b[22m must NOT be valid\x1b[39m\n\n\x1b[31m\x1b[1m>\x1b[22m\x1b[39m\x1b[90m 1 |\x1b[39m {\x1b[32m"foo"\x1b[39m\x1b[33m:\x1b[39m\x1b[32m"bar"\x1b[39m}\n \x1b[90m   |\x1b[39m \x1b[31m\x1b[1m^^^^^^^^^^^^^\x1b[22m\x1b[39m \x1b[31m\x1b[1m👈🏽  \x1b[95mnot\x1b[31m must NOT be valid\x1b[22m\x1b[39m',
+        ),
         type: 'ObjectExpression',
       }],
       output: `{
