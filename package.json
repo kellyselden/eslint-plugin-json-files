@@ -27,7 +27,7 @@
     "better-ajv-errors": "^3.0.0",
     "fast-glob": "^3.3.2",
     "semver": "^7.0.0",
-    "sort-package-json": "^1.22.1"
+    "sort-package-json": "^2.0.0"
   },
   "devDependencies": {
     "@kellyselden/eslint-config": "^3.0.0",
