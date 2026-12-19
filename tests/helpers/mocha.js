@@ -1,3 +1,20 @@
-'use strict';
+import install from 'mocha-helpers';
 
-require('mocha-helpers')(module);
+let helpers = {};
+
+install({ exports: helpers });
+
+export const {
+  before,
+  beforeEach,
+  afterEach,
+  after,
+  describe,
+  it,
+} = helpers;
+
+export const {
+  setUpObjectReset,
+  setUpCwdReset,
+  setUpTmpDir,
+} = install;

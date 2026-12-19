@@ -1,8 +1,6 @@
-'use strict';
-
-const { RuleTester } = require('eslint');
-const rule = require('../../../lib/rules/no-branch-in-dependencies');
-const preprocess = require('../../helpers/preprocess');
+import { RuleTester } from 'eslint';
+import rule from '../../../lib/rules/no-branch-in-dependencies.js';
+import preprocess from '../../helpers/preprocess.js';
 
 new RuleTester().run('no-branch-in-dependencies', rule, preprocess({
   valid: [

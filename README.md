@@ -26,7 +26,7 @@ Add `json-files` to the plugins and processor section of your `eslint.config.js`
 You can omit the `eslint-plugin-` prefix:
 
 ```js
-const jsonFiles = require('eslint-plugin-json-files');
+import jsonFiles from 'eslint-plugin-json-files';
 
 // ...
 

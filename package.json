@@ -13,6 +13,7 @@
   },
   "license": "MIT",
   "author": "Kelly Selden",
+  "type": "module",
   "main": "lib/index.js",
   "files": [
     "lib"
@@ -29,16 +30,16 @@
     "sort-package-json": "^1.22.1"
   },
   "devDependencies": {
-    "@kellyselden/eslint-config": "^2.5.0",
+    "@kellyselden/eslint-config": "^3.0.0",
     "@kellyselden/node-template": "7.8.0",
-    "chai": "^4.5.0",
+    "chai": "^5.3.3",
     "eslint": "^9.34.0",
-    "mocha": "^11.7.1",
-    "mocha-helpers": "^11.0.1",
+    "mocha": "^12.0.3",
+    "mocha-helpers": "^12.1.0",
     "standard-node-template": "8.0.0"
   },
   "peerDependencies": {
-    "eslint": ">=5"
+    "eslint": ">=9"
   },
   "engines": {
     "node": ">=22.11"

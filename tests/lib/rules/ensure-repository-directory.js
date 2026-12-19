@@ -1,8 +1,6 @@
-'use strict';
-
-const { RuleTester } = require('eslint');
-const rule = require('../../../lib/rules/ensure-repository-directory');
-const preprocess = require('../../helpers/preprocess');
+import { RuleTester } from 'eslint';
+import rule from '../../../lib/rules/ensure-repository-directory.js';
+import preprocess from '../../helpers/preprocess.js';
 
 new RuleTester().run('ensure-repository-directory', rule, preprocess({
   valid: [

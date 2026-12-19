@@ -1,9 +1,7 @@
-'use strict';
-
-const { describe } = require('../../helpers/mocha');
-const { expect } = require('../../helpers/chai');
-const { ESLint } = require('eslint');
-const jsonFiles = require('../../../lib');
+import { describe } from '../../helpers/mocha.js';
+import { expect } from '../../helpers/chai.js';
+import { ESLint } from 'eslint';
+import jsonFiles from '../../../lib/index.js';
 
 describe(function() {
   async function _test({ rules, fix, text }) {

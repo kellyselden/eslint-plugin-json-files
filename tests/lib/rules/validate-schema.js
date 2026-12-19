@@ -1,9 +1,7 @@
-'use strict';
-
-const { RuleTester } = require('eslint');
-const rule = require('../../../lib/rules/validate-schema');
-const preprocess = require('../../helpers/preprocess');
-// const stripAnsi = require('strip-ansi');
+import { RuleTester } from 'eslint';
+import rule from '../../../lib/rules/validate-schema.js';
+import preprocess from '../../helpers/preprocess.js';
+// import stripAnsi from 'strip-ansi';
 
 function schema(json) {
   return JSON.stringify({

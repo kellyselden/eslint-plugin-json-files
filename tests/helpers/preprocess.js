@@ -1,6 +1,4 @@
-'use strict';
-
-const processor = require('../../lib/processors/json');
+import processor from '../../lib/processors/json.js';
 
 // RuleTester doesn't allow preprocessors
 function _preprocess(item) {
@@ -18,4 +16,4 @@ function preprocess(tests) {
   return tests;
 }
 
-module.exports = preprocess;
+export default preprocess;
