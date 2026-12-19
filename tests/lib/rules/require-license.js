@@ -1,8 +1,6 @@
-'use strict';
-
-const { RuleTester } = require('eslint');
-const rule = require('../../../lib/rules/require-license');
-const preprocess = require('../../helpers/preprocess');
+import { RuleTester } from 'eslint';
+import rule from '../../../lib/rules/require-license.js';
+import preprocess from '../../helpers/preprocess.js';
 
 new RuleTester().run('require-license', rule, preprocess({
   valid: [

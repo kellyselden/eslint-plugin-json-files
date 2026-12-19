@@ -1,9 +1,10 @@
-'use strict';
+import { RuleTester } from 'eslint';
+import rule from '../../../lib/rules/ensure-volta-extends.js';
+import preprocess from '../../helpers/preprocess.js';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const { RuleTester } = require('eslint');
-const rule = require('../../../lib/rules/ensure-volta-extends');
-const preprocess = require('../../helpers/preprocess');
-const path = require('path');
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 new RuleTester().run('ensure-volta-extends', rule, preprocess({
   valid: [

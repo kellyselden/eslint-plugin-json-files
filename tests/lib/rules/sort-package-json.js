@@ -1,8 +1,6 @@
-'use strict';
-
-const { RuleTester } = require('eslint');
-const rule = require('../../../lib/rules/sort-package-json');
-const preprocess = require('../../helpers/preprocess');
+import { RuleTester } from 'eslint';
+import rule from '../../../lib/rules/sort-package-json.js';
+import preprocess from '../../helpers/preprocess.js';
 
 new RuleTester().run('sort-package-json', rule, preprocess({
   valid: [

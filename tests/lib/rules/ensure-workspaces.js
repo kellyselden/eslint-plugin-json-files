@@ -1,8 +1,6 @@
-'use strict';
-
-const { RuleTester } = require('eslint');
-const rule = require('../../../lib/rules/ensure-workspaces');
-const preprocess = require('../../helpers/preprocess');
+import { RuleTester } from 'eslint';
+import rule from '../../../lib/rules/ensure-workspaces.js';
+import preprocess from '../../helpers/preprocess.js';
 
 new RuleTester().run('ensure-workspaces', rule, preprocess({
   valid: [
