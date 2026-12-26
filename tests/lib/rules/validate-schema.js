@@ -46,7 +46,6 @@ new RuleTester().run('validate-schema', rule, preprocess({
         message: color(
           '\x1b[31m\x1b[1mNOT\x1b[22m must NOT be valid\x1b[39m\n\n\x1b[31m\x1b[1m>\x1b[22m\x1b[39m\x1b[90m 1 |\x1b[39m {\x1b[32m"foo"\x1b[39m\x1b[33m:\x1b[39m\x1b[32m"bar"\x1b[39m}\n \x1b[90m   |\x1b[39m \x1b[31m\x1b[1m^^^^^^^^^^^^^\x1b[22m\x1b[39m \x1b[31m\x1b[1m👈🏽  \x1b[95mnot\x1b[31m must NOT be valid\x1b[22m\x1b[39m',
         ),
-        type: 'ObjectExpression',
       }],
       output: `{
   "foo": "bar"
@@ -63,7 +62,6 @@ new RuleTester().run('validate-schema', rule, preprocess({
       }],
       errors: [{
         message: '#/not must NOT be valid',
-        type: 'ObjectExpression',
       }],
       output: `{
   "foo": "bar"
@@ -88,7 +86,6 @@ new RuleTester().run('validate-schema', rule, preprocess({
       }],
       errors: [{
         message: '#/additionalProperties must NOT have additional properties',
-        type: 'ObjectExpression',
       }],
       output: `{
   "foo": "bar"

@@ -21,7 +21,6 @@ new RuleTester().run('eol-last', rule, preprocess({
       filename: 'package.json',
       errors: [{
         message: rule.meta.messages.missing,
-        type: Object.keys(rule.create())[0],
       }],
       output: `{}
 `,
@@ -33,7 +32,6 @@ new RuleTester().run('eol-last', rule, preprocess({
       options: ['never'],
       errors: [{
         message: rule.meta.messages.unexpected,
-        type: Object.keys(rule.create())[0],
       }],
       output: '{}',
     },

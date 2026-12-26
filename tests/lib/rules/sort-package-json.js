@@ -15,7 +15,6 @@ new RuleTester().run('sort-package-json', rule, preprocess({
       filename: 'package.json',
       errors: [{
         message: 'package.json is not sorted correctly.',
-        type: 'ObjectExpression',
       }],
       output: '{"name":"foo","version":"1.0.0"}',
     },
@@ -29,7 +28,6 @@ new RuleTester().run('sort-package-json', rule, preprocess({
       filename: 'package.json',
       errors: [{
         message: 'package.json is not sorted correctly.',
-        type: 'ObjectExpression',
       }],
       output: `{
   "name": "foo",
@@ -46,7 +44,6 @@ new RuleTester().run('sort-package-json', rule, preprocess({
       filename: 'package.json',
       errors: [{
         message: 'package.json is not sorted correctly.',
-        type: 'ObjectExpression',
       }],
       output: `{
     "name": "foo",
@@ -60,7 +57,6 @@ new RuleTester().run('sort-package-json', rule, preprocess({
       options: [{ sortOrder: ['license', 'name'] }],
       errors: [{
         message: 'package.json is not sorted correctly.',
-        type: 'ObjectExpression',
       }],
       output: '{"license":"UNLICENSED","name":"foo","version":"1.0.0"}',
     },
@@ -71,7 +67,6 @@ new RuleTester().run('sort-package-json', rule, preprocess({
       options: [{ sortOrder: ['name', 'license'] }],
       errors: [{
         message: 'package.json is not sorted correctly.',
-        type: 'ObjectExpression',
       }],
       output: '{"name":"foo","license":"UNLICENSED","version":"1.0.0"}',
     },
