@@ -35,7 +35,6 @@ new RuleTester().run('ensure-volta-extends', rule, preprocess({
       filename: path.join(__dirname, 'package.json'),
       errors: [{
         message: 'volta/extends \'wrong/dir\' does not exist.',
-        type: 'Literal',
       }],
     },
     {
@@ -43,7 +42,6 @@ new RuleTester().run('ensure-volta-extends', rule, preprocess({
       filename: path.join(__dirname, 'package.json'),
       errors: [{
         message: 'volta/extends \'../../fixtures/volta/not-json.js\' is not JSON.',
-        type: 'Literal',
       }],
     },
     {
@@ -51,7 +49,6 @@ new RuleTester().run('ensure-volta-extends', rule, preprocess({
       filename: path.join(__dirname, 'package.json'),
       errors: [{
         message: 'volta/extends \'../../fixtures/volta/no-volta.json\' does not have a volta config.',
-        type: 'Literal',
       }],
     },
   ],

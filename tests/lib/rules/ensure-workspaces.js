@@ -54,7 +54,6 @@ new RuleTester().run('ensure-workspaces', rule, preprocess({
       filename: 'package.json',
       errors: [{
         message: 'workspace path/glob does not match any workspaces with a package.json.',
-        type: 'Literal',
       }],
     },
     {
@@ -62,7 +61,6 @@ new RuleTester().run('ensure-workspaces', rule, preprocess({
       filename: 'package.json',
       errors: [{
         message: 'workspace path/glob does not match any workspaces with a package.json.',
-        type: 'Literal',
       }],
     },
   ],

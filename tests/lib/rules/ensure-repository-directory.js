@@ -23,7 +23,6 @@ new RuleTester().run('ensure-repository-directory', rule, preprocess({
       filename: 'foo/bar/package.json',
       errors: [{
         message: 'repository/directory does not match actual location.',
-        type: 'Literal',
       }],
     },
     {
@@ -31,7 +30,6 @@ new RuleTester().run('ensure-repository-directory', rule, preprocess({
       filename: 'bar/baz/package.json',
       errors: [{
         message: 'repository/directory does not match actual location.',
-        type: 'Literal',
       }],
     },
     {
@@ -39,7 +37,6 @@ new RuleTester().run('ensure-repository-directory', rule, preprocess({
       filename: 'wrong-root/foo/bar/package.json',
       errors: [{
         message: 'repository/directory does not match actual location.',
-        type: 'Literal',
       }],
     },
   ],

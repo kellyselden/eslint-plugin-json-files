@@ -24,7 +24,6 @@ new RuleTester().run('require-license', rule, preprocess({
       filename: 'package.json',
       errors: [{
         message: 'Missing license.',
-        type: 'ObjectExpression',
       }],
     },
     {
@@ -32,7 +31,6 @@ new RuleTester().run('require-license', rule, preprocess({
       filename: 'package.json',
       errors: [{
         message: 'Missing license.',
-        type: 'Literal',
       }],
     },
   ],

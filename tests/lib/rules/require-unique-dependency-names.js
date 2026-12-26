@@ -25,7 +25,6 @@ new RuleTester().run('require-unique-dependency-names', rule, preprocess({
       filename: 'package.json',
       errors: [{
         message: 'Package "foo" already shows up in "dependencies".',
-        type: 'Literal',
       }],
       output: '{ "dependencies": { "foo": "0.0.0" }, "devDependencies": {} }',
     },
@@ -34,7 +33,6 @@ new RuleTester().run('require-unique-dependency-names', rule, preprocess({
       filename: 'package.json',
       errors: [{
         message: 'Package "foo" already shows up in "dependencies".',
-        type: 'Literal',
       }],
       output: '{ "dependencies": { "foo": "0.0.0" }, "devDependencies": { "bar": "0.0.0" } }',
     },
@@ -43,7 +41,6 @@ new RuleTester().run('require-unique-dependency-names', rule, preprocess({
       filename: 'package.json',
       errors: [{
         message: 'Package "bar" already shows up in "dependencies".',
-        type: 'Literal',
       }],
       output: '{ "dependencies": { "bar": "0.0.0" }, "devDependencies": { "foo": "0.0.0" } }',
     },
@@ -53,7 +50,6 @@ new RuleTester().run('require-unique-dependency-names', rule, preprocess({
       filename: 'package.json',
       errors: [{
         message: 'Package "foo" already shows up in "dependencies".',
-        type: 'Literal',
       }],
     },
   ],

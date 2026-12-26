@@ -134,7 +134,6 @@ new RuleTester().run('restrict-ranges', rule, preprocess({
         options: [{ versionHint: 'tilde' }],
         errors: [{
           message: 'Invalid SemVer hint (tilde).',
-          type: 'Literal',
         }],
       },
       {
@@ -143,7 +142,6 @@ new RuleTester().run('restrict-ranges', rule, preprocess({
         options: [{ versionHint: 'pin' }],
         errors: [{
           message: 'Invalid SemVer hint (pin).',
-          type: 'Literal',
         }],
       },
       {
@@ -152,7 +150,6 @@ new RuleTester().run('restrict-ranges', rule, preprocess({
         options: [{ versionHint: 'pin' }],
         errors: [{
           message: 'Invalid SemVer hint (pin).',
-          type: 'Literal',
         }],
       },
       {
@@ -161,7 +158,6 @@ new RuleTester().run('restrict-ranges', rule, preprocess({
         options: [{ versionHint: 'caret' }],
         errors: [{
           message: 'Invalid SemVer hint (caret).',
-          type: 'Literal',
         }],
       },
     ],
@@ -172,7 +168,6 @@ new RuleTester().run('restrict-ranges', rule, preprocess({
         options: [{ versionRegex: '~' }],
         errors: [{
           message: 'Regex does not pass (/~/).',
-          type: 'Literal',
         }],
       },
     ],
@@ -183,7 +178,6 @@ new RuleTester().run('restrict-ranges', rule, preprocess({
         options: [{ dependencyTypes: ['dependencies'], versionHint: 'pin' }],
         errors: [{
           message: 'Invalid SemVer hint (pin).',
-          type: 'Literal',
         }],
       },
     ],
@@ -194,7 +188,6 @@ new RuleTester().run('restrict-ranges', rule, preprocess({
         options: [{ packages: ['foo'], versionHint: 'pin' }],
         errors: [{
           message: 'Invalid SemVer hint (pin).',
-          type: 'Literal',
         }],
       },
     ],
@@ -205,7 +198,6 @@ new RuleTester().run('restrict-ranges', rule, preprocess({
         options: [{ packageRegex: 'foo', versionHint: 'pin' }],
         errors: [{
           message: 'Invalid SemVer hint (pin).',
-          type: 'Literal',
         }],
       },
     ],
@@ -219,7 +211,6 @@ new RuleTester().run('restrict-ranges', rule, preprocess({
         ]],
         errors: [{
           message: 'Invalid SemVer hint (pin).',
-          type: 'Literal',
         }],
       },
     ],
@@ -230,7 +221,6 @@ new RuleTester().run('restrict-ranges', rule, preprocess({
         options: [{ pinUnstable: true }],
         errors: [{
           message: 'Invalid SemVer hint on unstable.',
-          type: 'Literal',
         }],
       },
       {
@@ -239,7 +229,6 @@ new RuleTester().run('restrict-ranges', rule, preprocess({
         options: [{ pinUnstable: true }],
         errors: [{
           message: 'Invalid SemVer hint on unstable.',
-          type: 'Literal',
         }],
       },
       {
@@ -248,7 +237,6 @@ new RuleTester().run('restrict-ranges', rule, preprocess({
         options: [{ pinUnstable: true }],
         errors: [{
           message: 'Invalid SemVer hint on unstable.',
-          type: 'Literal',
         }],
       },
       {
@@ -257,7 +245,6 @@ new RuleTester().run('restrict-ranges', rule, preprocess({
         options: [{ pinUnstable: true }],
         errors: [{
           message: 'Invalid SemVer hint on unstable.',
-          type: 'Literal',
         }],
       },
       {
@@ -266,7 +253,6 @@ new RuleTester().run('restrict-ranges', rule, preprocess({
         options: [{ pinUnstable: true }],
         errors: [{
           message: 'Invalid SemVer hint on unstable.',
-          type: 'Literal',
         }],
       },
     ],

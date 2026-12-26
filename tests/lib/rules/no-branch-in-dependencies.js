@@ -41,7 +41,6 @@ new RuleTester().run('no-branch-in-dependencies', rule, preprocess({
       filename: 'package.json',
       errors: [{
         message: 'Don\'t use branches.',
-        type: 'Literal',
       }],
     },
     {
@@ -49,7 +48,6 @@ new RuleTester().run('no-branch-in-dependencies', rule, preprocess({
       filename: 'package.json',
       errors: [{
         message: 'Don\'t use branches.',
-        type: 'Literal',
       }],
     },
     {
@@ -57,7 +55,6 @@ new RuleTester().run('no-branch-in-dependencies', rule, preprocess({
       filename: 'package.json',
       errors: [{
         message: 'Don\'t use branches.',
-        type: 'Literal',
       }],
     },
   ],

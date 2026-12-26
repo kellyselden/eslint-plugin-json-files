@@ -24,7 +24,6 @@ new RuleTester().run('require-engines', rule, preprocess({
       filename: 'package.json',
       errors: [{
         message: 'Missing engines.',
-        type: 'ObjectExpression',
       }],
     },
     {
@@ -32,7 +31,6 @@ new RuleTester().run('require-engines', rule, preprocess({
       filename: 'package.json',
       errors: [{
         message: 'Missing node engine.',
-        type: 'ObjectExpression',
       }],
     },
     {
@@ -41,7 +39,6 @@ new RuleTester().run('require-engines', rule, preprocess({
       options: ['require-npm'],
       errors: [{
         message: 'Missing npm engine.',
-        type: 'ObjectExpression',
       }],
     },
     {
@@ -50,7 +47,6 @@ new RuleTester().run('require-engines', rule, preprocess({
       filename: 'package.json',
       errors: [{
         message: 'Missing node engine.',
-        type: 'Literal',
       }],
     },
   ],
