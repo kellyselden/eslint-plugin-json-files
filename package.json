@@ -36,7 +36,7 @@
     "sort-package-json": "^4.0.0"
   },
   "devDependencies": {
-    "@kellyselden/eslint-config": "^3.0.1",
+    "@kellyselden/eslint-config": "^4.0.0",
     "@kellyselden/node-template": "7.9.0",
     "chai": "^5.3.3",
     "eslint": "^10.0.0",
